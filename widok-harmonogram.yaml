@@ -1,0 +1,1800 @@
+type: vertical-stack
+cards:
+- type: custom:button-card
+  show_name: false
+  show_icon: false
+  triggers_update:
+  - sensor.maszynownia_wentylacja_czerpnia
+  - sensor.maszynownia_wentylacja_wyrzut
+  - sensor.maszynownia_wentylacja_wywiew
+  - sensor.maszynownia_wentylacja_nawiew
+  - sensor.maszynownia_wentylacja_temperatura_panel
+  - sensor.maszynownia_wentylacja_wilgotnosc_panel
+  - sensor.maszynownia_wentylacja_aktualny_bieg_wentylacji
+  - sensor.maszynownia_wentylacja_aktualna_wydajnosc_nawiewu
+  - sensor.maszynownia_wentylacja_aktualna_wydajnosc_wywiewu
+  - sensor.maszynownia_wentylacja_aktualna_moc_nagrzewnicy_wstepnej
+  - sensor.maszynownia_wentylacja_zabrudzony_filtr
+  - sensor.maszynownia_wentylacja_rozmrazanie
+  - sensor.maszynownia_wentylacja_by_pass
+  styles:
+    card:
+    - background: '#0b1015'
+    - border: '1px solid #1c2833'
+    - border-radius: 12px
+    - padding: 10px
+    - color: '#e2e8f0'
+    - font-family: system-ui, -apple-system, sans-serif
+    grid:
+    - grid-template-areas: '"header" "tabs"'
+    - grid-template-columns: 100%
+    - grid-template-rows: auto auto
+    - row-gap: 8px
+  custom_fields:
+    header: |
+      [[[
+        const f = (k, d = 1) => {
+          const s = parseFloat(states['sensor.maszynownia_wentylacja_' + k]?.state);
+          return isNaN(s) ? '--' : s.toFixed(d);
+        };
+        const item = (icon, label, val, col) => `<div style="display:flex;align-items:center;gap:6px;white-space:nowrap;"><ha-icon icon="${icon}" style="color:${col};--mdc-icon-size:18px;"></ha-icon><span style="color:#64748b;">${label}</span><b style="color:${col};">${val}</b></div>`;
+        return `<div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;background:#111920;border:1px solid #1e2a35;border-radius:8px;padding:8px 12px;font-size:13px;">
+          ${item('mdi:thermometer', 'ZEWN.', f('czerpnia') + ' °C', '#38bdf8')}
+          ${item('mdi:home-import-outline', 'NAWIEW', f('nawiew') + ' °C', '#fb923c')}
+          ${item('mdi:home-export-outline', 'WYWIEW', f('wywiew') + ' °C', '#f87171')}
+          ${item('mdi:home-thermometer', 'POKÓJ', f('temperatura_panel') + ' °C', '#e2e8f0')}
+          ${item('mdi:water-percent', 'WILG.', f('wilgotnosc_panel', 0) + ' %', '#38bdf8')}
+          ${item('mdi:fan', 'BIEG', f('aktualny_bieg_wentylacji', 0), '#34d399')}
+        </div>`;
+      ]]]
+    tabs:
+      card:
+        type: grid
+        columns: 6
+        square: false
+        cards:
+        - type: custom:button-card
+          name: TRYB PRACY
+          icon: mdi:tune
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/tryb''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/tryb'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/tryb'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/tryb'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/tryb'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: HARMONOGRAM
+          icon: mdi:calendar-clock
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/harmonogram''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: NASTAWY
+          icon: mdi:thermometer
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/nastawy''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: REKUPERACJA
+          icon: mdi:air-filter
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/rekuperacja''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: MENU
+          icon: mdi:menu
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/menu''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/menu'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/menu'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/menu'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/menu'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: TRENDY
+          icon: mdi:chart-line
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/trendy''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/trendy'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/trendy'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/trendy'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/trendy'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+  tap_action:
+    action: none
+- type: grid
+  columns: 7
+  square: false
+  cards:
+  - type: custom:button-card
+    name: DZIEŃ
+    show_icon: false
+    tap_action:
+      action: none
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#111920'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - color: '#8191a0'
+      - white-space: normal
+  - type: custom:button-card
+    name: KOMF1 OD
+    show_icon: false
+    tap_action:
+      action: none
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#111920'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - color: '#8191a0'
+      - white-space: normal
+  - type: custom:button-card
+    name: KOMF1 DO
+    show_icon: false
+    tap_action:
+      action: none
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#111920'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - color: '#8191a0'
+      - white-space: normal
+  - type: custom:button-card
+    name: KOMF2 OD
+    show_icon: false
+    tap_action:
+      action: none
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#111920'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - color: '#8191a0'
+      - white-space: normal
+  - type: custom:button-card
+    name: KOMF2 DO
+    show_icon: false
+    tap_action:
+      action: none
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#111920'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - color: '#8191a0'
+      - white-space: normal
+  - type: custom:button-card
+    name: POZA OD
+    show_icon: false
+    tap_action:
+      action: none
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#111920'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - color: '#8191a0'
+      - white-space: normal
+  - type: custom:button-card
+    name: POZA DO
+    show_icon: false
+    tap_action:
+      action: none
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#111920'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - color: '#8191a0'
+      - white-space: normal
+  - type: custom:button-card
+    name: PON
+    show_icon: false
+    tap_action:
+      action: none
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#111920'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - color: '#8191a0'
+      - white-space: normal
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_pon_k1_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pon_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pon_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_pon_k1_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pon_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pon_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_pon_k2_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pon_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pon_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_pon_k2_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pon_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pon_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_pon_poza_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pon_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pon_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_pon_poza_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pon_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pon_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    name: WT
+    show_icon: false
+    tap_action:
+      action: none
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#111920'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - color: '#8191a0'
+      - white-space: normal
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_wt_k1_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_wt_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_wt_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_wt_k1_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_wt_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_wt_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_wt_k2_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_wt_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_wt_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_wt_k2_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_wt_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_wt_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_wt_poza_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_wt_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_wt_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_wt_poza_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_wt_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_wt_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    name: ŚR
+    show_icon: false
+    tap_action:
+      action: none
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#111920'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - color: '#8191a0'
+      - white-space: normal
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_sr_k1_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sr_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sr_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_sr_k1_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sr_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sr_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_sr_k2_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sr_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sr_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_sr_k2_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sr_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sr_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_sr_poza_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sr_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sr_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_sr_poza_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sr_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sr_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    name: CZW
+    show_icon: false
+    tap_action:
+      action: none
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#111920'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - color: '#8191a0'
+      - white-space: normal
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_czw_k1_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_czw_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_czw_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_czw_k1_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_czw_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_czw_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_czw_k2_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_czw_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_czw_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_czw_k2_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_czw_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_czw_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_czw_poza_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_czw_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_czw_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_czw_poza_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_czw_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_czw_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    name: PT
+    show_icon: false
+    tap_action:
+      action: none
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#111920'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - color: '#8191a0'
+      - white-space: normal
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_pt_k1_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pt_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pt_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_pt_k1_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pt_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pt_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_pt_k2_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pt_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pt_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_pt_k2_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pt_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pt_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_pt_poza_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pt_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pt_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_pt_poza_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pt_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_pt_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    name: SOB
+    show_icon: false
+    tap_action:
+      action: none
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#111920'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - color: '#8191a0'
+      - white-space: normal
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_sob_k1_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sob_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sob_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_sob_k1_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sob_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sob_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_sob_k2_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sob_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sob_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_sob_k2_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sob_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sob_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_sob_poza_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sob_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sob_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_sob_poza_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sob_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_sob_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    name: ND
+    show_icon: false
+    tap_action:
+      action: none
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#111920'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - color: '#8191a0'
+      - white-space: normal
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_nd_k1_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_nd_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_nd_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_nd_k1_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_nd_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_nd_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_nd_k2_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_nd_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_nd_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_nd_k2_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_nd_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_nd_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_nd_poza_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_nd_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_nd_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_nd_poza_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_nd_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_nd_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    name: ŚWIĘTO
+    show_icon: false
+    tap_action:
+      action: none
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#111920'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - color: '#8191a0'
+      - white-space: normal
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_swieto_k1_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_swieto_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_swieto_k1_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_swieto_k1_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_swieto_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_swieto_k1_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_swieto_k2_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_swieto_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_swieto_k2_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_swieto_k2_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_swieto_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_swieto_k2_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#8a6d1240'
+      - border: '1px solid #8a6d12'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_swieto_poza_start
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_swieto_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_swieto_poza_start
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+  - type: custom:button-card
+    entity: number.maszynownia_wentylacja_harm_swieto_poza_stop
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: true
+    label: '[[[ const v = Number(entity?.state); if (!entity || isNaN(v)) return ''--''; return String(Math.floor(v/4)).padStart(2,''0'') + '':'' + String((v%4)*15).padStart(2,''0''); ]]]'
+    tap_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_swieto_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (1))); ]]]'
+    hold_action:
+      action: call-service
+      service: number.set_value
+      service_data:
+        entity_id: number.maszynownia_wentylacja_harm_swieto_poza_stop
+        value: '[[[ return Math.max(0, Math.min(96, Number(entity.state) + (-1))); ]]]'
+    styles:
+      card:
+      - height: 40px
+      - padding: 2px
+      - background: '#2563a840'
+      - border: '1px solid #2563a8'
+      label:
+      - font-size: 13px
+      - font-weight: '700'
+      - color: '#e2e8f0'
+- type: markdown
+  content: 'Dotknięcie: +15 min. Przytrzymanie: −15 min. Zmiana zapisuje się od razu (do pamięci RAM sterownika).'

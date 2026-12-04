@@ -1,0 +1,808 @@
+type: vertical-stack
+cards:
+- type: custom:button-card
+  show_name: false
+  show_icon: false
+  triggers_update:
+  - sensor.maszynownia_wentylacja_czerpnia
+  - sensor.maszynownia_wentylacja_wyrzut
+  - sensor.maszynownia_wentylacja_wywiew
+  - sensor.maszynownia_wentylacja_nawiew
+  - sensor.maszynownia_wentylacja_temperatura_panel
+  - sensor.maszynownia_wentylacja_wilgotnosc_panel
+  - sensor.maszynownia_wentylacja_aktualny_bieg_wentylacji
+  - sensor.maszynownia_wentylacja_aktualna_wydajnosc_nawiewu
+  - sensor.maszynownia_wentylacja_aktualna_wydajnosc_wywiewu
+  - sensor.maszynownia_wentylacja_aktualna_moc_nagrzewnicy_wstepnej
+  - sensor.maszynownia_wentylacja_zabrudzony_filtr
+  - sensor.maszynownia_wentylacja_rozmrazanie
+  - sensor.maszynownia_wentylacja_by_pass
+  styles:
+    card:
+    - background: '#0b1015'
+    - border: '1px solid #1c2833'
+    - border-radius: 12px
+    - padding: 10px
+    - color: '#e2e8f0'
+    - font-family: system-ui, -apple-system, sans-serif
+    grid:
+    - grid-template-areas: '"header" "tabs"'
+    - grid-template-columns: 100%
+    - grid-template-rows: auto auto
+    - row-gap: 8px
+  custom_fields:
+    header: |
+      [[[
+        const f = (k, d = 1) => {
+          const s = parseFloat(states['sensor.maszynownia_wentylacja_' + k]?.state);
+          return isNaN(s) ? '--' : s.toFixed(d);
+        };
+        const item = (icon, label, val, col) => `<div style="display:flex;align-items:center;gap:6px;white-space:nowrap;"><ha-icon icon="${icon}" style="color:${col};--mdc-icon-size:18px;"></ha-icon><span style="color:#64748b;">${label}</span><b style="color:${col};">${val}</b></div>`;
+        return `<div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;background:#111920;border:1px solid #1e2a35;border-radius:8px;padding:8px 12px;font-size:13px;">
+          ${item('mdi:thermometer', 'ZEWN.', f('czerpnia') + ' °C', '#38bdf8')}
+          ${item('mdi:home-import-outline', 'NAWIEW', f('nawiew') + ' °C', '#fb923c')}
+          ${item('mdi:home-export-outline', 'WYWIEW', f('wywiew') + ' °C', '#f87171')}
+          ${item('mdi:home-thermometer', 'POKÓJ', f('temperatura_panel') + ' °C', '#e2e8f0')}
+          ${item('mdi:water-percent', 'WILG.', f('wilgotnosc_panel', 0) + ' %', '#38bdf8')}
+          ${item('mdi:fan', 'BIEG', f('aktualny_bieg_wentylacji', 0), '#34d399')}
+        </div>`;
+      ]]]
+    tabs:
+      card:
+        type: grid
+        columns: 6
+        square: false
+        cards:
+        - type: custom:button-card
+          name: TRYB PRACY
+          icon: mdi:tune
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/tryb''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/tryb'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/tryb'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/tryb'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/tryb'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: HARMONOGRAM
+          icon: mdi:calendar-clock
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/harmonogram''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: NASTAWY
+          icon: mdi:thermometer
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/nastawy''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: REKUPERACJA
+          icon: mdi:air-filter
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/rekuperacja''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: MENU
+          icon: mdi:menu
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/menu''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/menu'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/menu'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/menu'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/menu'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: TRENDY
+          icon: mdi:chart-line
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/trendy''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/trendy'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/trendy'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/trendy'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/trendy'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+  tap_action:
+    action: none
+- type: custom:button-card
+  name: WENTYLACJA
+  show_icon: false
+  tap_action:
+    action: none
+  styles:
+    card:
+    - background: none
+    - border: none
+    - box-shadow: none
+    - padding: 4px 4px 0
+    name:
+    - justify-self: start
+    - font-size: 11px
+    - letter-spacing: 2px
+    - color: '#8191a0'
+- type: grid
+  columns: 6
+  square: false
+  cards:
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_tryb_pracy_wentylacji
+    name: STOP
+    icon: mdi:fan-off
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_tryb_pracy_wentylacji
+        option: Bieg 0
+      confirmation:
+        text: Zatrzymać wentylację?
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''Bieg 0'' ? ''#ef444426'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Bieg 0'' ? ''1px solid #ef4444'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''Bieg 0'' ? ''#ef4444'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''Bieg 0'' ? ''#ef4444'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_tryb_pracy_wentylacji
+    name: BIEG 1
+    icon: mdi:fan-speed-1
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_tryb_pracy_wentylacji
+        option: Bieg 1
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''Bieg 1'' ? ''#38bdf826'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Bieg 1'' ? ''1px solid #38bdf8'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''Bieg 1'' ? ''#38bdf8'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''Bieg 1'' ? ''#38bdf8'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_tryb_pracy_wentylacji
+    name: BIEG 2
+    icon: mdi:fan-speed-2
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_tryb_pracy_wentylacji
+        option: Bieg 2
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''Bieg 2'' ? ''#38bdf826'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Bieg 2'' ? ''1px solid #38bdf8'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''Bieg 2'' ? ''#38bdf8'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''Bieg 2'' ? ''#38bdf8'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_tryb_pracy_wentylacji
+    name: BIEG 3
+    icon: mdi:fan-speed-3
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_tryb_pracy_wentylacji
+        option: Bieg 3
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''Bieg 3'' ? ''#38bdf826'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Bieg 3'' ? ''1px solid #38bdf8'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''Bieg 3'' ? ''#38bdf8'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''Bieg 3'' ? ''#38bdf8'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_tryb_pracy_wentylacji
+    name: HARMONOGRAM
+    icon: mdi:calendar-clock
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_tryb_pracy_wentylacji
+        option: Praca wg. stref zegara
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''Praca wg. stref zegara'' ? ''#34d39926'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Praca wg. stref zegara'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''Praca wg. stref zegara'' ? ''#34d399'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''Praca wg. stref zegara'' ? ''#34d399'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_tryb_pracy_wentylacji
+    name: ŚWIĄTECZNA
+    icon: mdi:calendar-star
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_tryb_pracy_wentylacji
+        option: Praca Świąteczna
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''Praca Świąteczna'' ? ''#34d39926'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Praca Świąteczna'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''Praca Świąteczna'' ? ''#34d399'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''Praca Świąteczna'' ? ''#34d399'' : ''#94a3b8''; ]]]'
+- type: custom:button-card
+  name: FUNKCJE
+  show_icon: false
+  tap_action:
+    action: none
+  styles:
+    card:
+    - background: none
+    - border: none
+    - box-shadow: none
+    - padding: 4px 4px 0
+    name:
+    - justify-self: start
+    - font-size: 11px
+    - letter-spacing: 2px
+    - color: '#8191a0'
+- type: grid
+  columns: 5
+  square: false
+  cards:
+  - type: custom:button-card
+    entity: switch.maszynownia_wentylacja_praca_wentylacji
+    name: PRACA
+    icon: mdi:power
+    show_state: false
+    tap_action:
+      action: call-service
+      service: switch.toggle
+      service_data:
+        entity_id: switch.maszynownia_wentylacja_praca_wentylacji
+      confirmation:
+        text: Zmienić stan pracy wentylacji?
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''on'' ? ''#34d39926'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''on'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''on'' ? ''#34d399'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''on'' ? ''#34d399'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: switch.maszynownia_wentylacja_wietrzenie
+    name: WIETRZENIE
+    icon: mdi:weather-windy
+    show_state: false
+    tap_action:
+      action: call-service
+      service: switch.toggle
+      service_data:
+        entity_id: switch.maszynownia_wentylacja_wietrzenie
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''on'' ? ''#38bdf826'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''on'' ? ''1px solid #38bdf8'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''on'' ? ''#38bdf8'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''on'' ? ''#38bdf8'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: switch.maszynownia_wentylacja_gwc
+    name: GWC
+    icon: mdi:pipe
+    show_state: false
+    tap_action:
+      action: call-service
+      service: switch.toggle
+      service_data:
+        entity_id: switch.maszynownia_wentylacja_gwc
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''on'' ? ''#38bdf826'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''on'' ? ''1px solid #38bdf8'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''on'' ? ''#38bdf8'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''on'' ? ''#38bdf8'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: switch.maszynownia_wentylacja_urlop
+    name: URLOP
+    icon: mdi:bag-suitcase
+    show_state: false
+    tap_action:
+      action: call-service
+      service: switch.toggle
+      service_data:
+        entity_id: switch.maszynownia_wentylacja_urlop
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''on'' ? ''#f59e0b26'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''on'' ? ''1px solid #f59e0b'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''on'' ? ''#f59e0b'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''on'' ? ''#f59e0b'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: switch.maszynownia_wentylacja_tryb_poza_domem
+    name: POZA DOMEM
+    icon: mdi:home-export-outline
+    show_state: false
+    tap_action:
+      action: call-service
+      service: switch.toggle
+      service_data:
+        entity_id: switch.maszynownia_wentylacja_tryb_poza_domem
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''on'' ? ''#f59e0b26'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''on'' ? ''1px solid #f59e0b'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''on'' ? ''#f59e0b'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''on'' ? ''#f59e0b'' : ''#94a3b8''; ]]]'
+- type: custom:button-card
+  name: BY-PASS  /  SEZON
+  show_icon: false
+  tap_action:
+    action: none
+  styles:
+    card:
+    - background: none
+    - border: none
+    - box-shadow: none
+    - padding: 4px 4px 0
+    name:
+    - justify-self: start
+    - font-size: 11px
+    - letter-spacing: 2px
+    - color: '#8191a0'
+- type: grid
+  columns: 6
+  square: false
+  cards:
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_by_pass
+    name: BY-PASS OFF
+    icon: mdi:valve-closed
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_by_pass
+        option: 'Off'
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''Off'' ? ''#94a3b826'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Off'' ? ''1px solid #94a3b8'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''Off'' ? ''#94a3b8'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''Off'' ? ''#94a3b8'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_by_pass
+    name: BY-PASS AUTO
+    icon: mdi:valve
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_by_pass
+        option: Auto
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''Auto'' ? ''#f59e0b26'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Auto'' ? ''1px solid #f59e0b'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''Auto'' ? ''#f59e0b'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''Auto'' ? ''#f59e0b'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_by_pass
+    name: BY-PASS ON
+    icon: mdi:valve-open
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_by_pass
+        option: 'On'
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''On'' ? ''#38bdf826'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''On'' ? ''1px solid #38bdf8'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''On'' ? ''#38bdf8'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''On'' ? ''#38bdf8'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_sezon_instalacji
+    name: ZIMA
+    icon: mdi:snowflake
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_sezon_instalacji
+        option: Zima
+      confirmation:
+        text: Zmienić sezon na Zima?
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''Zima'' ? ''#38bdf826'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Zima'' ? ''1px solid #38bdf8'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''Zima'' ? ''#38bdf8'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''Zima'' ? ''#38bdf8'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_sezon_instalacji
+    name: LATO
+    icon: mdi:white-balance-sunny
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_sezon_instalacji
+        option: Lato
+      confirmation:
+        text: Zmienić sezon na Lato?
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''Lato'' ? ''#f59e0b26'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Lato'' ? ''1px solid #f59e0b'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''Lato'' ? ''#f59e0b'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''Lato'' ? ''#f59e0b'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_sezon_instalacji
+    name: CHŁODZENIE
+    icon: mdi:air-conditioner
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_sezon_instalacji
+        option: Chłodzenie
+      confirmation:
+        text: Zmienić sezon na Chłodzenie?
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''Chłodzenie'' ? ''#38bdf826'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Chłodzenie'' ? ''1px solid #38bdf8'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''Chłodzenie'' ? ''#38bdf8'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''Chłodzenie'' ? ''#38bdf8'' : ''#94a3b8''; ]]]'
+- type: custom:button-card
+  name: TERMOSTAT
+  show_icon: false
+  tap_action:
+    action: none
+  styles:
+    card:
+    - background: none
+    - border: none
+    - box-shadow: none
+    - padding: 4px 4px 0
+    name:
+    - justify-self: start
+    - font-size: 11px
+    - letter-spacing: 2px
+    - color: '#8191a0'
+- type: grid
+  columns: 4
+  square: false
+  cards:
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_tryb_pracy_termostatu
+    name: HARMONOGRAM
+    icon: mdi:calendar-clock
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_tryb_pracy_termostatu
+        option: Praca wg. stref zegara
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''Praca wg. stref zegara'' ? ''#34d39926'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Praca wg. stref zegara'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''Praca wg. stref zegara'' ? ''#34d399'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''Praca wg. stref zegara'' ? ''#34d399'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_tryb_pracy_termostatu
+    name: ŚWIĄTECZNA
+    icon: mdi:calendar-star
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_tryb_pracy_termostatu
+        option: Praca Świąteczna
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''Praca Świąteczna'' ? ''#34d39926'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Praca Świąteczna'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''Praca Świąteczna'' ? ''#34d399'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''Praca Świąteczna'' ? ''#34d399'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_tryb_pracy_termostatu
+    name: RĘCZNY
+    icon: mdi:hand-back-right
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_tryb_pracy_termostatu
+        option: Praca ręczna
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''Praca ręczna'' ? ''#38bdf826'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Praca ręczna'' ? ''1px solid #38bdf8'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''Praca ręczna'' ? ''#38bdf8'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''Praca ręczna'' ? ''#38bdf8'' : ''#94a3b8''; ]]]'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_tryb_pracy_termostatu
+    name: POZA DOMEM
+    icon: mdi:home-export-outline
+    show_state: false
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_tryb_pracy_termostatu
+        option: Poza domem
+    styles:
+      card:
+      - height: 62px
+      - padding: 6px 2px
+      - border-radius: 8px
+      - background: '[[[ return entity?.state === ''Poza domem'' ? ''#f59e0b26'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Poza domem'' ? ''1px solid #f59e0b'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 22px
+      - color: '[[[ return entity?.state === ''Poza domem'' ? ''#f59e0b'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 11px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '[[[ return entity?.state === ''Poza domem'' ? ''#f59e0b'' : ''#94a3b8''; ]]]'
