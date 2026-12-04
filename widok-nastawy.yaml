@@ -58,21 +58,21 @@ cards:
           icon: mdi:tune
           tap_action:
             action: navigate
-            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/tryb''; ]]]'
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/tryby''; ]]]'
           styles:
             card:
             - height: 56px
             - padding: 2px 4px
             - border-radius: 6px
-            - background: '[[[ return location.pathname.endsWith(''/tryb'') ? ''#172736'' : ''#12181f''; ]]]'
-            - border: '[[[ return location.pathname.endsWith(''/tryb'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            - background: '[[[ return location.pathname.endsWith(''/tryby'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/tryby'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
             icon:
             - width: 18px
-            - color: '[[[ return location.pathname.endsWith(''/tryb'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            - color: '[[[ return location.pathname.endsWith(''/tryby'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
             name:
             - font-size: 11px
             - font-weight: '700'
-            - color: '[[[ return location.pathname.endsWith(''/tryb'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+            - color: '[[[ return location.pathname.endsWith(''/tryby'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
         - type: custom:button-card
           name: HARMONOGRAM
           icon: mdi:calendar-clock

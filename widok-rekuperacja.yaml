@@ -17,6 +17,7 @@ cards:
   - sensor.maszynownia_wentylacja_zabrudzony_filtr
   - sensor.maszynownia_wentylacja_rozmrazanie
   - sensor.maszynownia_wentylacja_by_pass
+  - number.maszynownia_wentylacja_okres_czyszczenia_filtra
   styles:
     card:
     - background: '#0b1015'
@@ -58,21 +59,21 @@ cards:
           icon: mdi:tune
           tap_action:
             action: navigate
-            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/tryb''; ]]]'
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/tryby''; ]]]'
           styles:
             card:
             - height: 56px
             - padding: 2px 4px
             - border-radius: 6px
-            - background: '[[[ return location.pathname.endsWith(''/tryb'') ? ''#172736'' : ''#12181f''; ]]]'
-            - border: '[[[ return location.pathname.endsWith(''/tryb'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            - background: '[[[ return location.pathname.endsWith(''/tryby'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/tryby'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
             icon:
             - width: 18px
-            - color: '[[[ return location.pathname.endsWith(''/tryb'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            - color: '[[[ return location.pathname.endsWith(''/tryby'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
             name:
             - font-size: 11px
             - font-weight: '700'
-            - color: '[[[ return location.pathname.endsWith(''/tryb'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+            - color: '[[[ return location.pathname.endsWith(''/tryby'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
         - type: custom:button-card
           name: HARMONOGRAM
           icon: mdi:calendar-clock
@@ -208,7 +209,11 @@ cards:
         };
         const row = (y, label, val, c) => `<circle cx="14" cy="${y - 4}" r="3.5" fill="${c}"/><text x="25" y="${y}" font-size="11" fill="#a8b6c3">${label}</text><text x="216" y="${y}" font-size="11" font-weight="700" text-anchor="end" fill="${c}">${val}</text>`;
         const heat = grz ? '#ff5a36' : '#4b5b6b';
-        const fc = fil ? '#ef4444' : '#34d399';
+        const okres = parseFloat(states['number.maszynownia_wentylacja_okres_czyszczenia_filtra']?.state);
+      const dni = isNaN(okres) ? null : Math.round(90 - okres);
+      const wymien = fil || (dni !== null && dni <= 0);
+      const fc = wymien ? '#ef4444' : (dni !== null && dni <= 14 ? '#f59e0b' : '#34d399');
+      const dniTxt = dni === null ? 'BRAK DANYCH O DNIACH' : (dni >= 0 ? 'CZYSZCZENIE ZA ' + dni + ' DNI' : 'PO TERMINIE: ' + (-dni) + ' DNI');
 
         return `<svg viewBox="0 0 1000 580" style="display:block;width:100%;height:auto;background:#0b1117;border:1px solid #1e2d3a;border-radius:10px;font-family:system-ui,sans-serif;text-align:left;">
           <defs>
@@ -243,10 +248,11 @@ cards:
             ${row(71, 'ROZMRAŻANIE', roz ? 'AKTYWNE' : 'OK', roz ? '#f59e0b' : '#34d399')}
             ${row(93, 'BY-PASS', byp ? 'OTWARTY' : 'ZAMKNIĘTY', '#38bdf8')}
           </g>
-          <g transform="translate(35,506)"><rect width="230" height="58" rx="9" fill="#0f1b1c" stroke="${fc}" stroke-opacity=".6"/>
+          <g transform="translate(35,503)"><rect width="230" height="72" rx="9" fill="#0f1b1c" stroke="${fc}" stroke-opacity=".6"/>
             <path d="M18 18H46L36 30V42L28 38V30Z" fill="none" stroke="${fc}" stroke-width="2.5" stroke-linejoin="round"/>
             <text x="62" y="24" font-size="10" letter-spacing="2" fill="#8191a0">FILTRY</text>
-            <text x="62" y="43" font-size="15" font-weight="700" letter-spacing="1" fill="${fc}">${fil ? 'WYMIEŃ FILTR' : 'CZYSTE'}</text></g>
+            <text x="62" y="43" font-size="15" font-weight="700" letter-spacing="1" fill="${fc}">${wymien ? 'WYMIEŃ FILTR' : 'CZYSTE'}</text>
+      <text x="62" y="61" font-size="11" fill="#cbd5e1">${dniTxt}</text></g>
         </svg>`;
       ]]]
   tap_action:
