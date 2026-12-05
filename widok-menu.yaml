@@ -196,24 +196,24 @@ cards:
   cards:
   - type: custom:button-card
     entity: select.maszynownia_wentylacja_serwis_program_poza_domem
-    name: Program 0
+    name: Bez wyłączeń
     icon: mdi:home-clock
     tap_action:
       action: call-service
       service: select.select_option
       service_data:
         entity_id: select.maszynownia_wentylacja_serwis_program_poza_domem
-        option: Program 0
+        option: Bez wyłączeń
       confirmation:
-        text: 'Zmienić: Program 0?'
+        text: 'Zmienić: Bez wyłączeń?'
     styles:
       card:
       - height: 64px
-      - background: '[[[ return entity?.state === ''Program 0'' ? ''#12352c'' : ''#111920''; ]]]'
-      - border: '[[[ return entity?.state === ''Program 0'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      - background: '[[[ return entity?.state === ''Bez wyłączeń'' ? ''#12352c'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Bez wyłączeń'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
       icon:
       - width: 20px
-      - color: '[[[ return entity?.state === ''Program 0'' ? ''#34d399'' : ''#64748b''; ]]]'
+      - color: '[[[ return entity?.state === ''Bez wyłączeń'' ? ''#34d399'' : ''#64748b''; ]]]'
       name:
       - font-size: 10px
       - font-weight: '700'
@@ -246,24 +246,24 @@ cards:
       - color: '#cbd5e1'
   - type: custom:button-card
     entity: select.maszynownia_wentylacja_serwis_program_poza_domem
-    name: Program 2
+    name: 20 min praca / 40 min stop
     icon: mdi:home-clock
     tap_action:
       action: call-service
       service: select.select_option
       service_data:
         entity_id: select.maszynownia_wentylacja_serwis_program_poza_domem
-        option: Program 2
+        option: 20 min praca / 40 min stop
       confirmation:
-        text: 'Zmienić: Program 2?'
+        text: 'Zmienić: 20 min praca / 40 min stop?'
     styles:
       card:
       - height: 64px
-      - background: '[[[ return entity?.state === ''Program 2'' ? ''#12352c'' : ''#111920''; ]]]'
-      - border: '[[[ return entity?.state === ''Program 2'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      - background: '[[[ return entity?.state === ''20 min praca / 40 min stop'' ? ''#12352c'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''20 min praca / 40 min stop'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
       icon:
       - width: 20px
-      - color: '[[[ return entity?.state === ''Program 2'' ? ''#34d399'' : ''#64748b''; ]]]'
+      - color: '[[[ return entity?.state === ''20 min praca / 40 min stop'' ? ''#34d399'' : ''#64748b''; ]]]'
       name:
       - font-size: 10px
       - font-weight: '700'
@@ -271,24 +271,24 @@ cards:
       - color: '#cbd5e1'
   - type: custom:button-card
     entity: select.maszynownia_wentylacja_serwis_program_poza_domem
-    name: Program 3
+    name: 20 min praca / 100 min stop
     icon: mdi:home-clock
     tap_action:
       action: call-service
       service: select.select_option
       service_data:
         entity_id: select.maszynownia_wentylacja_serwis_program_poza_domem
-        option: Program 3
+        option: 20 min praca / 100 min stop
       confirmation:
-        text: 'Zmienić: Program 3?'
+        text: 'Zmienić: 20 min praca / 100 min stop?'
     styles:
       card:
       - height: 64px
-      - background: '[[[ return entity?.state === ''Program 3'' ? ''#12352c'' : ''#111920''; ]]]'
-      - border: '[[[ return entity?.state === ''Program 3'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      - background: '[[[ return entity?.state === ''20 min praca / 100 min stop'' ? ''#12352c'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''20 min praca / 100 min stop'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
       icon:
       - width: 20px
-      - color: '[[[ return entity?.state === ''Program 3'' ? ''#34d399'' : ''#64748b''; ]]]'
+      - color: '[[[ return entity?.state === ''20 min praca / 100 min stop'' ? ''#34d399'' : ''#64748b''; ]]]'
       name:
       - font-size: 10px
       - font-weight: '700'
