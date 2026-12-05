@@ -1,0 +1,226 @@
+type: vertical-stack
+cards:
+- type: custom:button-card
+  show_name: false
+  show_icon: false
+  triggers_update:
+  - sensor.maszynownia_wentylacja_czerpnia
+  - sensor.maszynownia_wentylacja_wyrzut
+  - sensor.maszynownia_wentylacja_wywiew
+  - sensor.maszynownia_wentylacja_nawiew
+  - sensor.maszynownia_wentylacja_temperatura_panel
+  - sensor.maszynownia_wentylacja_wilgotnosc_panel
+  - sensor.maszynownia_wentylacja_aktualny_bieg_wentylacji
+  - sensor.maszynownia_wentylacja_aktualna_wydajnosc_nawiewu
+  - sensor.maszynownia_wentylacja_aktualna_wydajnosc_wywiewu
+  - sensor.maszynownia_wentylacja_aktualna_moc_nagrzewnicy_wstepnej
+  - sensor.maszynownia_wentylacja_zabrudzony_filtr
+  - sensor.maszynownia_wentylacja_rozmrazanie
+  - sensor.maszynownia_wentylacja_by_pass
+  styles:
+    card:
+    - background: '#0b1015'
+    - border: '1px solid #1c2833'
+    - border-radius: 12px
+    - padding: 10px
+    - color: '#e2e8f0'
+    - font-family: system-ui, -apple-system, sans-serif
+    grid:
+    - grid-template-areas: '"header" "tabs"'
+    - grid-template-columns: 100%
+    - grid-template-rows: auto auto
+    - row-gap: 8px
+  custom_fields:
+    header: |
+      [[[
+        const f = (k, d = 1) => {
+          const s = parseFloat(states['sensor.maszynownia_wentylacja_' + k]?.state);
+          return isNaN(s) ? '--' : s.toFixed(d);
+        };
+        const item = (icon, label, val, col) => `<div style="display:flex;align-items:center;gap:6px;white-space:nowrap;"><ha-icon icon="${icon}" style="color:${col};--mdc-icon-size:18px;"></ha-icon><span style="color:#64748b;">${label}</span><b style="color:${col};">${val}</b></div>`;
+        return `<div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;background:#111920;border:1px solid #1e2a35;border-radius:8px;padding:8px 12px;font-size:13px;">
+          ${item('mdi:thermometer', 'ZEWN.', f('czerpnia') + ' °C', '#38bdf8')}
+          ${item('mdi:home-import-outline', 'NAWIEW', f('nawiew') + ' °C', '#fb923c')}
+          ${item('mdi:home-export-outline', 'WYWIEW', f('wywiew') + ' °C', '#f87171')}
+          ${item('mdi:home-thermometer', 'POKÓJ', f('temperatura_panel') + ' °C', '#e2e8f0')}
+          ${item('mdi:water-percent', 'WILG.', f('wilgotnosc_panel', 0) + ' %', '#38bdf8')}
+          ${item('mdi:fan', 'BIEG', f('aktualny_bieg_wentylacji', 0), '#34d399')}
+        </div>`;
+      ]]]
+    tabs:
+      card:
+        type: grid
+        columns: 6
+        square: false
+        cards:
+        - type: custom:button-card
+          name: TRYB PRACY
+          icon: mdi:tune
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/tryby''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/tryby'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/tryby'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/tryby'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/tryby'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: HARMONOGRAM
+          icon: mdi:calendar-clock
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/harmonogram''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: NASTAWY
+          icon: mdi:thermometer
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/nastawy''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: REKUPERACJA
+          icon: mdi:air-filter
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/rekuperacja''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: MENU
+          icon: mdi:menu
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/menu''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/menu'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/menu'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/menu'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/menu'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: TRENDY
+          icon: mdi:chart-line
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/trendy''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/trendy'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/trendy'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/trendy'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/trendy'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+  tap_action:
+    action: none
+- type: grid
+  columns: 3
+  square: false
+  cards:
+  - type: tile
+    entity: sensor.maszynownia_wentylacja_czerpnia
+    name: Aktualna
+  - type: statistic
+    entity: sensor.maszynownia_wentylacja_czerpnia
+    name: Max 24 h
+    stat_type: max
+    period:
+      rolling_window:
+        duration:
+          hours: 24
+  - type: statistic
+    entity: sensor.maszynownia_wentylacja_czerpnia
+    name: Min 24 h
+    stat_type: min
+    period:
+      rolling_window:
+        duration:
+          hours: 24
+- type: history-graph
+  title: Temperatura zewnętrzna (czerpnia)
+  hours_to_show: 24
+  entities:
+  - entity: sensor.maszynownia_wentylacja_czerpnia
+    name: Czerpnia
+- type: history-graph
+  title: Rekuperacja
+  hours_to_show: 24
+  entities:
+  - entity: sensor.maszynownia_wentylacja_czerpnia
+    name: Czerpnia
+  - entity: sensor.maszynownia_wentylacja_nawiew
+    name: Nawiew
+  - entity: sensor.maszynownia_wentylacja_wywiew
+    name: Wywiew
+  - entity: sensor.maszynownia_wentylacja_wyrzut
+    name: Wyrzut
+- type: history-graph
+  title: Praca wentylatorów
+  hours_to_show: 24
+  entities:
+  - entity: sensor.maszynownia_wentylacja_aktualna_wydajnosc_nawiewu
+    name: Nawiew %
+  - entity: sensor.maszynownia_wentylacja_aktualna_wydajnosc_wywiewu
+    name: Wywiew %
