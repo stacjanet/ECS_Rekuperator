@@ -9,6 +9,3 @@
 
 
 <img width="1421" height="812" alt="Zrzut ekranu 2026-12-05 135332" src="https://github.com/user-attachments/assets/b68b0e80-40f2-40a0-9264-4d8ce950a2d2" />
-
-
-<img width="1421" height="812" alt="Zrzut ekranu 2026-12-05 135332" src="https://github.com/user-attachments/assets/b68b0e80-40f2-40a0-9264-4d8ce950a2d2" />
