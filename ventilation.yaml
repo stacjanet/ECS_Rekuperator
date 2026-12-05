@@ -141,6 +141,30 @@ fan:
 switch:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
+    name: "Serwis nagrzewnica wtorna"
+    address: 1151
+    register_type: holding
+    bitmask: 0x0001
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis kominek"
+    address: 1153
+    register_type: holding
+    bitmask: 0x0001
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis korekta sensorow"
+    address: 1155
+    register_type: holding
+    bitmask: 0x0001
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis csf"
+    address: 1156
+    register_type: holding
+    bitmask: 0x0001
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
     name: "Praca wentylacji"
     address: 1077
     register_type: holding
@@ -177,6 +201,16 @@ switch:
 
 
 select:
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis program poza domem"
+    address: 1140
+    value_type: U_WORD
+    optionsmap:
+      "Bez wyłączeń": 0
+      "30 min praca / 30 min stop": 1
+      "20 min praca / 40 min stop": 2
+      "20 min praca / 100 min stop": 3
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Sezon Instalacji"
@@ -227,6 +261,13 @@ select:
 
 
 sensor:
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Okres czyszczenia filtra"
+    address: 1166
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "dni"
 
   - platform: modbus_controller
     modbus_controller_id: modbus_device
@@ -235,6 +276,8 @@ sensor:
     register_type: holding
     value_type: U_WORD
     unit_of_measurement: "°C"
+    state_class: measurement
+    device_class: temperature
     accuracy_decimals: 1
     filters:
       - multiply: 0.1
@@ -246,6 +289,8 @@ sensor:
     register_type: holding
     value_type: U_WORD
     unit_of_measurement: "°C"
+    state_class: measurement
+    device_class: temperature
     accuracy_decimals: 1
     filters:
       - multiply: 0.1
@@ -257,6 +302,8 @@ sensor:
     register_type: holding
     value_type: U_WORD
     unit_of_measurement: "°C"
+    state_class: measurement
+    device_class: temperature
     accuracy_decimals: 1
     filters:
       - multiply: 0.1
@@ -269,6 +316,8 @@ sensor:
     register_type: holding
     value_type: U_WORD
     unit_of_measurement: "°C"
+    state_class: measurement
+    device_class: temperature
     accuracy_decimals: 1
     filters:
       - multiply: 0.1
@@ -951,6 +1000,7 @@ sensor:
     register_type: holding
     address: 1099
     value_type: U_WORD
+
 number:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
@@ -996,26 +1046,6 @@ number:
     step: 0.1
     multiply: 10
     unit_of_measurement: "°C"
-  - platform: modbus_controller
-    modbus_controller_id: modbus_device
-    name: "Czas wietrzenia"
-    address: 1152
-    register_type: holding
-    value_type: U_WORD
-    min_value: 0
-    max_value: 100
-    step: 1
-    unit_of_measurement: "min"
-  - platform: modbus_controller
-    modbus_controller_id: modbus_device
-    name: "Okres czyszczenia filtra"
-    address: 1165
-    register_type: holding
-    value_type: U_WORD
-    min_value: 0
-    max_value: 365
-    step: 1
-    unit_of_measurement: "dni"
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Nastawa zima start"
@@ -1518,3 +1548,123 @@ number:
     max_value: 96
     step: 1
     mode: box
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis nawiew bieg 1"
+    address: 1141
+    register_type: holding
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    unit_of_measurement: "%"
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis nawiew bieg 2"
+    address: 1142
+    register_type: holding
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    unit_of_measurement: "%"
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis nawiew bieg 3"
+    address: 1143
+    register_type: holding
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    unit_of_measurement: "%"
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis nawiew wietrzenie"
+    address: 1144
+    register_type: holding
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    unit_of_measurement: "%"
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis wywiew bieg 1"
+    address: 1145
+    register_type: holding
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    unit_of_measurement: "%"
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis wywiew bieg 2"
+    address: 1146
+    register_type: holding
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    unit_of_measurement: "%"
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis wywiew bieg 3"
+    address: 1147
+    register_type: holding
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    unit_of_measurement: "%"
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis wywiew wietrzenie"
+    address: 1148
+    register_type: holding
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    unit_of_measurement: "%"
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis temp nawiewu min"
+    address: 1149
+    register_type: holding
+    value_type: U_WORD
+    min_value: 0
+    max_value: 50
+    step: 1
+    unit_of_measurement: "°C"
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis temp nawiewu max"
+    address: 1150
+    register_type: holding
+    value_type: U_WORD
+    min_value: 0
+    max_value: 50
+    step: 1
+    unit_of_measurement: "°C"
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis czas wietrzenia"
+    address: 1152
+    register_type: holding
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    unit_of_measurement: "min"
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    name: "Serwis korekta kominka"
+    address: 1154
+    register_type: holding
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    unit_of_measurement: "%"
