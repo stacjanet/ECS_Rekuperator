@@ -1,0 +1,1255 @@
+type: vertical-stack
+cards:
+- type: custom:button-card
+  show_name: false
+  show_icon: false
+  triggers_update:
+  - sensor.maszynownia_wentylacja_czerpnia
+  - sensor.maszynownia_wentylacja_wyrzut
+  - sensor.maszynownia_wentylacja_wywiew
+  - sensor.maszynownia_wentylacja_nawiew
+  - sensor.maszynownia_wentylacja_temperatura_panel
+  - sensor.maszynownia_wentylacja_wilgotnosc_panel
+  - sensor.maszynownia_wentylacja_aktualny_bieg_wentylacji
+  - sensor.maszynownia_wentylacja_aktualna_wydajnosc_nawiewu
+  - sensor.maszynownia_wentylacja_aktualna_wydajnosc_wywiewu
+  - sensor.maszynownia_wentylacja_aktualna_moc_nagrzewnicy_wstepnej
+  - sensor.maszynownia_wentylacja_zabrudzony_filtr
+  - sensor.maszynownia_wentylacja_rozmrazanie
+  - sensor.maszynownia_wentylacja_by_pass
+  styles:
+    card:
+    - background: '#0b1015'
+    - border: '1px solid #1c2833'
+    - border-radius: 12px
+    - padding: 10px
+    - color: '#e2e8f0'
+    - font-family: system-ui, -apple-system, sans-serif
+    grid:
+    - grid-template-areas: '"header" "tabs"'
+    - grid-template-columns: 100%
+    - grid-template-rows: auto auto
+    - row-gap: 8px
+  custom_fields:
+    header: |
+      [[[
+        const f = (k, d = 1) => {
+          const s = parseFloat(states['sensor.maszynownia_wentylacja_' + k]?.state);
+          return isNaN(s) ? '--' : s.toFixed(d);
+        };
+        const item = (icon, label, val, col) => `<div style="display:flex;align-items:center;gap:6px;white-space:nowrap;"><ha-icon icon="${icon}" style="color:${col};--mdc-icon-size:18px;"></ha-icon><span style="color:#64748b;">${label}</span><b style="color:${col};">${val}</b></div>`;
+        return `<div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;background:#111920;border:1px solid #1e2a35;border-radius:8px;padding:8px 12px;font-size:13px;">
+          ${item('mdi:thermometer', 'ZEWN.', f('czerpnia') + ' °C', '#38bdf8')}
+          ${item('mdi:home-import-outline', 'NAWIEW', f('nawiew') + ' °C', '#fb923c')}
+          ${item('mdi:home-export-outline', 'WYWIEW', f('wywiew') + ' °C', '#f87171')}
+          ${item('mdi:home-thermometer', 'POKÓJ', f('temperatura_panel') + ' °C', '#e2e8f0')}
+          ${item('mdi:water-percent', 'WILG.', f('wilgotnosc_panel', 0) + ' %', '#38bdf8')}
+          ${item('mdi:fan', 'BIEG', f('aktualny_bieg_wentylacji', 0), '#34d399')}
+        </div>`;
+      ]]]
+    tabs:
+      card:
+        type: grid
+        columns: 6
+        square: false
+        cards:
+        - type: custom:button-card
+          name: TRYB PRACY
+          icon: mdi:tune
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/tryby''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/tryby'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/tryby'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/tryby'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/tryby'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: HARMONOGRAM
+          icon: mdi:calendar-clock
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/harmonogram''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/harmonogram'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: NASTAWY
+          icon: mdi:thermometer
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/nastawy''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/nastawy'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: REKUPERACJA
+          icon: mdi:air-filter
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/rekuperacja''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/rekuperacja'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: MENU
+          icon: mdi:menu
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/menu''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/menu'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/menu'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/menu'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/menu'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+        - type: custom:button-card
+          name: TRENDY
+          icon: mdi:chart-line
+          tap_action:
+            action: navigate
+            navigation_path: '[[[ return ''/'' + location.pathname.split(''/'')[1] + ''/trendy''; ]]]'
+          styles:
+            card:
+            - height: 56px
+            - padding: 2px 4px
+            - border-radius: 6px
+            - background: '[[[ return location.pathname.endsWith(''/trendy'') ? ''#172736'' : ''#12181f''; ]]]'
+            - border: '[[[ return location.pathname.endsWith(''/trendy'') ? ''1px solid #38bdf8'' : ''1px solid #1c2833''; ]]]'
+            icon:
+            - width: 18px
+            - color: '[[[ return location.pathname.endsWith(''/trendy'') ? ''#7dd3fc'' : ''#7c8b99''; ]]]'
+            name:
+            - font-size: 11px
+            - font-weight: '700'
+            - color: '[[[ return location.pathname.endsWith(''/trendy'') ? ''#7dd3fc'' : ''#94a3b8''; ]]]'
+  tap_action:
+    action: none
+- type: custom:button-card
+  name: PROGRAM POZA DOMEM
+  show_icon: false
+  tap_action:
+    action: none
+  styles:
+    card:
+    - background: none
+    - border: none
+    - padding: 6px 4px 0
+    name:
+    - justify-self: start
+    - font-size: 11px
+    - letter-spacing: 2px
+    - color: '#8191a0'
+- type: grid
+  columns: 4
+  square: false
+  cards:
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_serwis_program_poza_domem
+    name: Program 0
+    icon: mdi:home-clock
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_serwis_program_poza_domem
+        option: Program 0
+      confirmation:
+        text: 'Zmienić: Program 0?'
+    styles:
+      card:
+      - height: 64px
+      - background: '[[[ return entity?.state === ''Program 0'' ? ''#12352c'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Program 0'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 20px
+      - color: '[[[ return entity?.state === ''Program 0'' ? ''#34d399'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 10px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '#cbd5e1'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_serwis_program_poza_domem
+    name: 30 min praca / 30 min stop
+    icon: mdi:home-clock
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_serwis_program_poza_domem
+        option: 30 min praca / 30 min stop
+      confirmation:
+        text: 'Zmienić: 30 min praca / 30 min stop?'
+    styles:
+      card:
+      - height: 64px
+      - background: '[[[ return entity?.state === ''30 min praca / 30 min stop'' ? ''#12352c'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''30 min praca / 30 min stop'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 20px
+      - color: '[[[ return entity?.state === ''30 min praca / 30 min stop'' ? ''#34d399'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 10px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '#cbd5e1'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_serwis_program_poza_domem
+    name: Program 2
+    icon: mdi:home-clock
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_serwis_program_poza_domem
+        option: Program 2
+      confirmation:
+        text: 'Zmienić: Program 2?'
+    styles:
+      card:
+      - height: 64px
+      - background: '[[[ return entity?.state === ''Program 2'' ? ''#12352c'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Program 2'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 20px
+      - color: '[[[ return entity?.state === ''Program 2'' ? ''#34d399'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 10px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '#cbd5e1'
+  - type: custom:button-card
+    entity: select.maszynownia_wentylacja_serwis_program_poza_domem
+    name: Program 3
+    icon: mdi:home-clock
+    tap_action:
+      action: call-service
+      service: select.select_option
+      service_data:
+        entity_id: select.maszynownia_wentylacja_serwis_program_poza_domem
+        option: Program 3
+      confirmation:
+        text: 'Zmienić: Program 3?'
+    styles:
+      card:
+      - height: 64px
+      - background: '[[[ return entity?.state === ''Program 3'' ? ''#12352c'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''Program 3'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 20px
+      - color: '[[[ return entity?.state === ''Program 3'' ? ''#34d399'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 10px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '#cbd5e1'
+- type: grid
+  columns: 2
+  square: false
+  cards:
+  - type: vertical-stack
+    cards:
+    - type: custom:button-card
+      name: NAWIEW
+      show_icon: false
+      tap_action:
+        action: none
+      styles:
+        card:
+        - background: none
+        - border: none
+        - padding: 6px 4px 0
+        name:
+        - justify-self: start
+        - font-size: 11px
+        - letter-spacing: 2px
+        - color: '#8191a0'
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_nawiew_bieg_1
+        name: −
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_nawiew_bieg_1
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_nawiew_bieg_1''].state) + (-1))); ]]]'
+          confirmation:
+            text: '[[[ return "NAWIEW BIEG 1: zmienić z " + Number(entity.state) + " o -1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_nawiew_bieg_1
+        name: NAWIEW BIEG 1
+        show_icon: false
+        show_state: true
+        tap_action:
+          action: none
+        styles:
+          card:
+          - background: '#0f171e'
+          - height: 64px
+          - border: '1px solid #1d4e7a'
+          name:
+          - font-size: 10px
+          - color: '#8191a0'
+          - white-space: normal
+          state:
+          - font-size: 20px
+          - font-weight: '700'
+          - color: '#f1f5f9'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_nawiew_bieg_1
+        name: +
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_nawiew_bieg_1
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_nawiew_bieg_1''].state) + (1))); ]]]'
+          confirmation:
+            text: '[[[ return "NAWIEW BIEG 1: zmienić z " + Number(entity.state) + " o +1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_nawiew_bieg_2
+        name: −
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_nawiew_bieg_2
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_nawiew_bieg_2''].state) + (-1))); ]]]'
+          confirmation:
+            text: '[[[ return "NAWIEW BIEG 2: zmienić z " + Number(entity.state) + " o -1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_nawiew_bieg_2
+        name: NAWIEW BIEG 2
+        show_icon: false
+        show_state: true
+        tap_action:
+          action: none
+        styles:
+          card:
+          - background: '#0f171e'
+          - height: 64px
+          - border: '1px solid #1d4e7a'
+          name:
+          - font-size: 10px
+          - color: '#8191a0'
+          - white-space: normal
+          state:
+          - font-size: 20px
+          - font-weight: '700'
+          - color: '#f1f5f9'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_nawiew_bieg_2
+        name: +
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_nawiew_bieg_2
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_nawiew_bieg_2''].state) + (1))); ]]]'
+          confirmation:
+            text: '[[[ return "NAWIEW BIEG 2: zmienić z " + Number(entity.state) + " o +1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_nawiew_bieg_3
+        name: −
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_nawiew_bieg_3
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_nawiew_bieg_3''].state) + (-1))); ]]]'
+          confirmation:
+            text: '[[[ return "NAWIEW BIEG 3: zmienić z " + Number(entity.state) + " o -1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_nawiew_bieg_3
+        name: NAWIEW BIEG 3
+        show_icon: false
+        show_state: true
+        tap_action:
+          action: none
+        styles:
+          card:
+          - background: '#0f171e'
+          - height: 64px
+          - border: '1px solid #1d4e7a'
+          name:
+          - font-size: 10px
+          - color: '#8191a0'
+          - white-space: normal
+          state:
+          - font-size: 20px
+          - font-weight: '700'
+          - color: '#f1f5f9'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_nawiew_bieg_3
+        name: +
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_nawiew_bieg_3
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_nawiew_bieg_3''].state) + (1))); ]]]'
+          confirmation:
+            text: '[[[ return "NAWIEW BIEG 3: zmienić z " + Number(entity.state) + " o +1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_nawiew_wietrzenie
+        name: −
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_nawiew_wietrzenie
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_nawiew_wietrzenie''].state) + (-1))); ]]]'
+          confirmation:
+            text: '[[[ return "NAWIEW WIETRZENIE: zmienić z " + Number(entity.state) + " o -1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_nawiew_wietrzenie
+        name: NAWIEW WIETRZENIE
+        show_icon: false
+        show_state: true
+        tap_action:
+          action: none
+        styles:
+          card:
+          - background: '#0f171e'
+          - height: 64px
+          - border: '1px solid #1d4e7a'
+          name:
+          - font-size: 10px
+          - color: '#8191a0'
+          - white-space: normal
+          state:
+          - font-size: 20px
+          - font-weight: '700'
+          - color: '#f1f5f9'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_nawiew_wietrzenie
+        name: +
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_nawiew_wietrzenie
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_nawiew_wietrzenie''].state) + (1))); ]]]'
+          confirmation:
+            text: '[[[ return "NAWIEW WIETRZENIE: zmienić z " + Number(entity.state) + " o +1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+  - type: vertical-stack
+    cards:
+    - type: custom:button-card
+      name: WYWIEW
+      show_icon: false
+      tap_action:
+        action: none
+      styles:
+        card:
+        - background: none
+        - border: none
+        - padding: 6px 4px 0
+        name:
+        - justify-self: start
+        - font-size: 11px
+        - letter-spacing: 2px
+        - color: '#8191a0'
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_wywiew_bieg_1
+        name: −
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_wywiew_bieg_1
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_wywiew_bieg_1''].state) + (-1))); ]]]'
+          confirmation:
+            text: '[[[ return "WYWIEW BIEG 1: zmienić z " + Number(entity.state) + " o -1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_wywiew_bieg_1
+        name: WYWIEW BIEG 1
+        show_icon: false
+        show_state: true
+        tap_action:
+          action: none
+        styles:
+          card:
+          - background: '#0f171e'
+          - height: 64px
+          - border: '1px solid #1d4e7a'
+          name:
+          - font-size: 10px
+          - color: '#8191a0'
+          - white-space: normal
+          state:
+          - font-size: 20px
+          - font-weight: '700'
+          - color: '#f1f5f9'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_wywiew_bieg_1
+        name: +
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_wywiew_bieg_1
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_wywiew_bieg_1''].state) + (1))); ]]]'
+          confirmation:
+            text: '[[[ return "WYWIEW BIEG 1: zmienić z " + Number(entity.state) + " o +1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_wywiew_bieg_2
+        name: −
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_wywiew_bieg_2
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_wywiew_bieg_2''].state) + (-1))); ]]]'
+          confirmation:
+            text: '[[[ return "WYWIEW BIEG 2: zmienić z " + Number(entity.state) + " o -1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_wywiew_bieg_2
+        name: WYWIEW BIEG 2
+        show_icon: false
+        show_state: true
+        tap_action:
+          action: none
+        styles:
+          card:
+          - background: '#0f171e'
+          - height: 64px
+          - border: '1px solid #1d4e7a'
+          name:
+          - font-size: 10px
+          - color: '#8191a0'
+          - white-space: normal
+          state:
+          - font-size: 20px
+          - font-weight: '700'
+          - color: '#f1f5f9'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_wywiew_bieg_2
+        name: +
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_wywiew_bieg_2
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_wywiew_bieg_2''].state) + (1))); ]]]'
+          confirmation:
+            text: '[[[ return "WYWIEW BIEG 2: zmienić z " + Number(entity.state) + " o +1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_wywiew_bieg_3
+        name: −
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_wywiew_bieg_3
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_wywiew_bieg_3''].state) + (-1))); ]]]'
+          confirmation:
+            text: '[[[ return "WYWIEW BIEG 3: zmienić z " + Number(entity.state) + " o -1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_wywiew_bieg_3
+        name: WYWIEW BIEG 3
+        show_icon: false
+        show_state: true
+        tap_action:
+          action: none
+        styles:
+          card:
+          - background: '#0f171e'
+          - height: 64px
+          - border: '1px solid #1d4e7a'
+          name:
+          - font-size: 10px
+          - color: '#8191a0'
+          - white-space: normal
+          state:
+          - font-size: 20px
+          - font-weight: '700'
+          - color: '#f1f5f9'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_wywiew_bieg_3
+        name: +
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_wywiew_bieg_3
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_wywiew_bieg_3''].state) + (1))); ]]]'
+          confirmation:
+            text: '[[[ return "WYWIEW BIEG 3: zmienić z " + Number(entity.state) + " o +1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_wywiew_wietrzenie
+        name: −
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_wywiew_wietrzenie
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_wywiew_wietrzenie''].state) + (-1))); ]]]'
+          confirmation:
+            text: '[[[ return "WYWIEW WIETRZENIE: zmienić z " + Number(entity.state) + " o -1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_wywiew_wietrzenie
+        name: WYWIEW WIETRZENIE
+        show_icon: false
+        show_state: true
+        tap_action:
+          action: none
+        styles:
+          card:
+          - background: '#0f171e'
+          - height: 64px
+          - border: '1px solid #1d4e7a'
+          name:
+          - font-size: 10px
+          - color: '#8191a0'
+          - white-space: normal
+          state:
+          - font-size: 20px
+          - font-weight: '700'
+          - color: '#f1f5f9'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_wywiew_wietrzenie
+        name: +
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_wywiew_wietrzenie
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_wywiew_wietrzenie''].state) + (1))); ]]]'
+          confirmation:
+            text: '[[[ return "WYWIEW WIETRZENIE: zmienić z " + Number(entity.state) + " o +1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+- type: grid
+  columns: 2
+  square: false
+  cards:
+  - type: vertical-stack
+    cards:
+    - type: custom:button-card
+      name: TEMPERATURA NAWIEWU
+      show_icon: false
+      tap_action:
+        action: none
+      styles:
+        card:
+        - background: none
+        - border: none
+        - padding: 6px 4px 0
+        name:
+        - justify-self: start
+        - font-size: 11px
+        - letter-spacing: 2px
+        - color: '#8191a0'
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_temp_nawiewu_min
+        name: −
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_temp_nawiewu_min
+            value: '[[[ return Math.max(0, Math.min(50, Number(states[''number.maszynownia_wentylacja_serwis_temp_nawiewu_min''].state) + (-1))); ]]]'
+          confirmation:
+            text: '[[[ return "T. NAWIEWU MIN: zmienić z " + Number(entity.state) + " o -1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_temp_nawiewu_min
+        name: T. NAWIEWU MIN
+        show_icon: false
+        show_state: true
+        tap_action:
+          action: none
+        styles:
+          card:
+          - background: '#0f171e'
+          - height: 64px
+          - border: '1px solid #1d4e7a'
+          name:
+          - font-size: 10px
+          - color: '#8191a0'
+          - white-space: normal
+          state:
+          - font-size: 20px
+          - font-weight: '700'
+          - color: '#f1f5f9'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_temp_nawiewu_min
+        name: +
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_temp_nawiewu_min
+            value: '[[[ return Math.max(0, Math.min(50, Number(states[''number.maszynownia_wentylacja_serwis_temp_nawiewu_min''].state) + (1))); ]]]'
+          confirmation:
+            text: '[[[ return "T. NAWIEWU MIN: zmienić z " + Number(entity.state) + " o +1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_temp_nawiewu_max
+        name: −
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_temp_nawiewu_max
+            value: '[[[ return Math.max(0, Math.min(50, Number(states[''number.maszynownia_wentylacja_serwis_temp_nawiewu_max''].state) + (-1))); ]]]'
+          confirmation:
+            text: '[[[ return "T. NAWIEWU MAX: zmienić z " + Number(entity.state) + " o -1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_temp_nawiewu_max
+        name: T. NAWIEWU MAX
+        show_icon: false
+        show_state: true
+        tap_action:
+          action: none
+        styles:
+          card:
+          - background: '#0f171e'
+          - height: 64px
+          - border: '1px solid #1d4e7a'
+          name:
+          - font-size: 10px
+          - color: '#8191a0'
+          - white-space: normal
+          state:
+          - font-size: 20px
+          - font-weight: '700'
+          - color: '#f1f5f9'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_temp_nawiewu_max
+        name: +
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_temp_nawiewu_max
+            value: '[[[ return Math.max(0, Math.min(50, Number(states[''number.maszynownia_wentylacja_serwis_temp_nawiewu_max''].state) + (1))); ]]]'
+          confirmation:
+            text: '[[[ return "T. NAWIEWU MAX: zmienić z " + Number(entity.state) + " o +1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+  - type: vertical-stack
+    cards:
+    - type: custom:button-card
+      name: WIETRZENIE I KOMINEK
+      show_icon: false
+      tap_action:
+        action: none
+      styles:
+        card:
+        - background: none
+        - border: none
+        - padding: 6px 4px 0
+        name:
+        - justify-self: start
+        - font-size: 11px
+        - letter-spacing: 2px
+        - color: '#8191a0'
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_czas_wietrzenia
+        name: −
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_czas_wietrzenia
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_czas_wietrzenia''].state) + (-1))); ]]]'
+          confirmation:
+            text: '[[[ return "CZAS WIETRZENIA: zmienić z " + Number(entity.state) + " o -1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_czas_wietrzenia
+        name: CZAS WIETRZENIA
+        show_icon: false
+        show_state: true
+        tap_action:
+          action: none
+        styles:
+          card:
+          - background: '#0f171e'
+          - height: 64px
+          - border: '1px solid #1d4e7a'
+          name:
+          - font-size: 10px
+          - color: '#8191a0'
+          - white-space: normal
+          state:
+          - font-size: 20px
+          - font-weight: '700'
+          - color: '#f1f5f9'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_czas_wietrzenia
+        name: +
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_czas_wietrzenia
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_czas_wietrzenia''].state) + (1))); ]]]'
+          confirmation:
+            text: '[[[ return "CZAS WIETRZENIA: zmienić z " + Number(entity.state) + " o +1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_korekta_kominka
+        name: −
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_korekta_kominka
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_korekta_kominka''].state) + (-1))); ]]]'
+          confirmation:
+            text: '[[[ return "KOREKTA KOMINKA: zmienić z " + Number(entity.state) + " o -1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_korekta_kominka
+        name: KOREKTA KOMINKA
+        show_icon: false
+        show_state: true
+        tap_action:
+          action: none
+        styles:
+          card:
+          - background: '#0f171e'
+          - height: 64px
+          - border: '1px solid #1d4e7a'
+          name:
+          - font-size: 10px
+          - color: '#8191a0'
+          - white-space: normal
+          state:
+          - font-size: 20px
+          - font-weight: '700'
+          - color: '#f1f5f9'
+      - type: custom:button-card
+        entity: number.maszynownia_wentylacja_serwis_korekta_kominka
+        name: +
+        show_icon: false
+        tap_action:
+          action: call-service
+          service: number.set_value
+          service_data:
+            entity_id: number.maszynownia_wentylacja_serwis_korekta_kominka
+            value: '[[[ return Math.max(0, Math.min(100, Number(states[''number.maszynownia_wentylacja_serwis_korekta_kominka''].state) + (1))); ]]]'
+          confirmation:
+            text: '[[[ return "KOREKTA KOMINKA: zmienić z " + Number(entity.state) + " o +1?"; ]]]'
+        styles:
+          card:
+          - background: '#111920'
+          - height: 64px
+          - border: '1px solid #22303c'
+          name:
+          - font-size: 26px
+          - color: '#7dd3fc'
+- type: custom:button-card
+  name: FUNKCJE
+  show_icon: false
+  tap_action:
+    action: none
+  styles:
+    card:
+    - background: none
+    - border: none
+    - padding: 6px 4px 0
+    name:
+    - justify-self: start
+    - font-size: 11px
+    - letter-spacing: 2px
+    - color: '#8191a0'
+- type: grid
+  columns: 4
+  square: false
+  cards:
+  - type: custom:button-card
+    entity: switch.maszynownia_wentylacja_serwis_nagrzewnica_wtorna
+    name: NAGRZEWNICA WTÓRNA
+    icon: mdi:checkbox-marked-outline
+    tap_action:
+      action: call-service
+      service: switch.toggle
+      service_data:
+        entity_id: switch.maszynownia_wentylacja_serwis_nagrzewnica_wtorna
+      confirmation:
+        text: 'Zmienić: NAGRZEWNICA WTÓRNA?'
+    styles:
+      card:
+      - height: 64px
+      - background: '[[[ return entity?.state === ''on'' ? ''#12352c'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''on'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 20px
+      - color: '[[[ return entity?.state === ''on'' ? ''#34d399'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 10px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '#cbd5e1'
+  - type: custom:button-card
+    entity: switch.maszynownia_wentylacja_serwis_kominek
+    name: PRACA Z KOMINKIEM
+    icon: mdi:checkbox-marked-outline
+    tap_action:
+      action: call-service
+      service: switch.toggle
+      service_data:
+        entity_id: switch.maszynownia_wentylacja_serwis_kominek
+      confirmation:
+        text: 'Zmienić: PRACA Z KOMINKIEM?'
+    styles:
+      card:
+      - height: 64px
+      - background: '[[[ return entity?.state === ''on'' ? ''#12352c'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''on'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 20px
+      - color: '[[[ return entity?.state === ''on'' ? ''#34d399'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 10px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '#cbd5e1'
+  - type: custom:button-card
+    entity: switch.maszynownia_wentylacja_serwis_korekta_sensorow
+    name: KOREKTA OD SENSORÓW
+    icon: mdi:checkbox-marked-outline
+    tap_action:
+      action: call-service
+      service: switch.toggle
+      service_data:
+        entity_id: switch.maszynownia_wentylacja_serwis_korekta_sensorow
+      confirmation:
+        text: 'Zmienić: KOREKTA OD SENSORÓW?'
+    styles:
+      card:
+      - height: 64px
+      - background: '[[[ return entity?.state === ''on'' ? ''#12352c'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''on'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 20px
+      - color: '[[[ return entity?.state === ''on'' ? ''#34d399'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 10px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '#cbd5e1'
+  - type: custom:button-card
+    entity: switch.maszynownia_wentylacja_serwis_csf
+    name: STABILIZACJA CSF
+    icon: mdi:checkbox-marked-outline
+    tap_action:
+      action: call-service
+      service: switch.toggle
+      service_data:
+        entity_id: switch.maszynownia_wentylacja_serwis_csf
+      confirmation:
+        text: 'Zmienić: STABILIZACJA CSF?'
+    styles:
+      card:
+      - height: 64px
+      - background: '[[[ return entity?.state === ''on'' ? ''#12352c'' : ''#111920''; ]]]'
+      - border: '[[[ return entity?.state === ''on'' ? ''1px solid #34d399'' : ''1px solid #22303c''; ]]]'
+      icon:
+      - width: 20px
+      - color: '[[[ return entity?.state === ''on'' ? ''#34d399'' : ''#64748b''; ]]]'
+      name:
+      - font-size: 10px
+      - font-weight: '700'
+      - white-space: normal
+      - color: '#cbd5e1'
