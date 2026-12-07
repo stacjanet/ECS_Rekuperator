@@ -142,25 +142,25 @@ switch:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis nagrzewnica wtorna"
-    address: 1151
+    address: 151
     register_type: holding
     bitmask: 0x0001
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis kominek"
-    address: 1153
+    address: 153
     register_type: holding
     bitmask: 0x0001
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis korekta sensorow"
-    address: 1155
+    address: 155
     register_type: holding
     bitmask: 0x0001
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis csf"
-    address: 1156
+    address: 156
     register_type: holding
     bitmask: 0x0001
   - platform: modbus_controller
@@ -204,7 +204,7 @@ select:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis program poza domem"
-    address: 1140
+    address: 140
     value_type: U_WORD
     optionsmap:
       "Bez wyłączeń": 0
@@ -261,6 +261,125 @@ select:
 
 
 sensor:
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 140"
+    register_type: holding
+    address: 140
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 141"
+    register_type: holding
+    address: 141
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 142"
+    register_type: holding
+    address: 142
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 143"
+    register_type: holding
+    address: 143
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 144"
+    register_type: holding
+    address: 144
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 145"
+    register_type: holding
+    address: 145
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 146"
+    register_type: holding
+    address: 146
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 147"
+    register_type: holding
+    address: 147
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 148"
+    register_type: holding
+    address: 148
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 149"
+    register_type: holding
+    address: 149
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 150"
+    register_type: holding
+    address: 150
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 151"
+    register_type: holding
+    address: 151
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 152"
+    register_type: holding
+    address: 152
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 153"
+    register_type: holding
+    address: 153
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 154"
+    register_type: holding
+    address: 154
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 155"
+    register_type: holding
+    address: 155
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: modbus_device
+    entity_category: diagnostic
+    name: "Test EE 156"
+    register_type: holding
+    address: 156
+    value_type: U_WORD
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Okres czyszczenia filtra"
@@ -1551,7 +1670,7 @@ number:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis nawiew bieg 1"
-    address: 1141
+    address: 141
     register_type: holding
     value_type: U_WORD
     min_value: 0
@@ -1561,7 +1680,7 @@ number:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis nawiew bieg 2"
-    address: 1142
+    address: 142
     register_type: holding
     value_type: U_WORD
     min_value: 0
@@ -1571,7 +1690,7 @@ number:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis nawiew bieg 3"
-    address: 1143
+    address: 143
     register_type: holding
     value_type: U_WORD
     min_value: 0
@@ -1581,7 +1700,7 @@ number:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis nawiew wietrzenie"
-    address: 1144
+    address: 144
     register_type: holding
     value_type: U_WORD
     min_value: 0
@@ -1591,7 +1710,7 @@ number:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis wywiew bieg 1"
-    address: 1145
+    address: 145
     register_type: holding
     value_type: U_WORD
     min_value: 0
@@ -1601,7 +1720,7 @@ number:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis wywiew bieg 2"
-    address: 1146
+    address: 146
     register_type: holding
     value_type: U_WORD
     min_value: 0
@@ -1611,7 +1730,7 @@ number:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis wywiew bieg 3"
-    address: 1147
+    address: 147
     register_type: holding
     value_type: U_WORD
     min_value: 0
@@ -1621,7 +1740,7 @@ number:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis wywiew wietrzenie"
-    address: 1148
+    address: 148
     register_type: holding
     value_type: U_WORD
     min_value: 0
@@ -1631,7 +1750,7 @@ number:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis temp nawiewu min"
-    address: 1149
+    address: 149
     register_type: holding
     value_type: U_WORD
     min_value: 0
@@ -1641,7 +1760,7 @@ number:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis temp nawiewu max"
-    address: 1150
+    address: 150
     register_type: holding
     value_type: U_WORD
     min_value: 0
@@ -1651,7 +1770,7 @@ number:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis czas wietrzenia"
-    address: 1152
+    address: 152
     register_type: holding
     value_type: U_WORD
     min_value: 0
@@ -1661,7 +1780,7 @@ number:
   - platform: modbus_controller
     modbus_controller_id: modbus_device
     name: "Serwis korekta kominka"
-    address: 1154
+    address: 154
     register_type: holding
     value_type: U_WORD
     min_value: 0
